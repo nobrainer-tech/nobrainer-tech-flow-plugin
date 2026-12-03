@@ -15,13 +15,11 @@ jobs:
         with:
           path: copy
           persist-credentials: false
-      # Pinned to the canonical commit whose verifier allows a file without an extension only
-      # as a license, readme or .gitignore; the v2.12.0 tag still has the looser rule. At the
-      # next release export, go back to the tag that SOURCE.json names.
+      # Pin the verifier to the canonical release commit recorded in SOURCE.json.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: nobrainer-tech/nobrainer-tech-flow
-          ref: b48f15cb78fc2aa5cd97a2e772db00b6b805cdeb
+          ref: 505ed0662a5148cf7d64ff10b813f2663db90f9c
           path: canonical
           persist-credentials: false
           sparse-checkout: scripts/verify_native_export.py
@@ -29,4 +27,12 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.11"
-      - run: python3 -I canonical/scripts/verify_native_export.py copy
+      - name: Verify the canonical release tag and archive
+        run: |
+          tag=$(jq -er '.tag | strings | select(test("^v[0-9]+[.][0-9]+[.][0-9]+$"))' copy/SOURCE.json)
+          pinned=$(git -C canonical rev-parse HEAD)
+          test "$(jq -er .commit copy/SOURCE.json)" = "$pinned"
+          # Read the annotated tag via Git so the check does not use a shared anonymous API limit.
+          resolved=$(git ls-remote --tags https://github.com/nobrainer-tech/nobrainer-tech-flow.git "refs/tags/$tag^{}" | cut -f1)
+          test "$resolved" = "$pinned"
+          python3 -I canonical/scripts/verify_native_export.py copy --offline
