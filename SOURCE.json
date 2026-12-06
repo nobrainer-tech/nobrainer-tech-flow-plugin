@@ -1,8 +1,8 @@
 {
   "canonical_repository": "https://github.com/nobrainer-tech/nobrainer-tech-flow",
-  "tag": "v2.14.0",
-  "commit": "505ed0662a5148cf7d64ff10b813f2663db90f9c",
+  "tag": "v2.15.0",
+  "commit": "65ff74e3569a21383c9f6b9e8fa73f1e947b60f9",
   "distribution_repository": "https://github.com/nobrainer-tech/nobrainer-tech-flow-plugin",
   "skill_bodies": "identical to canonical release; scripts omitted",
-  "plugin_zip_sha256": "8dba0dec8329b974080397b6b3b6634b84aa206bd3f9d3636ff701fb967272fb"
+  "plugin_zip_sha256": "90a41d5de688f7ed4d86e8e29cee4aba285bb802befcc6917f0b51a8c41ea448"
 }
