@@ -18,7 +18,7 @@ This copy holds only Markdown, plain text, JSON, YAML and the brand icon, becaus
 
 ## Maintain the distribution
 
-Export a reviewed stable release with `scripts/export_native.py` in the canonical repository: it takes the release's plugin ZIP, its tag and commit, and a clean checkout of this repository, writes the copy and checks it with `scripts/verify_native_export.py`. The check allows only the file types above, refuses any file that starts with `#!` and any package-manager file, and requires every skill file this copy keeps to be byte-identical to the release ZIP. This repository's CI runs the same verifier from the canonical tag that SOURCE.json names. Review the diff, publish through a PR, and read back the target clients and the directory status.
+Export a reviewed stable release with `scripts/export_native.py` in the canonical repository: it takes the release's plugin ZIP, its tag and commit, and a clean checkout of this repository, writes the copy and checks it with `scripts/verify_native_export.py`. The check allows only the file types above, refuses any file that starts with `#!` and any package-manager file, and requires every skill file this copy keeps to be byte-identical to the release ZIP. This repository's CI runs the same verifier from the canonical tag that SOURCE.json names. Review the diff, publish through a PR, and read back the target clients and the directory status. Keep AGENTS.md, CLAUDE.md, CLAUDE.local.md and `.claude/rules` out of this repository: the directory refuses them from organizations it has not verified, so the maintainer rules live in the canonical repository and in this section.
 
 ## Requests and credentials
 
