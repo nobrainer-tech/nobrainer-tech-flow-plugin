@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: nobrainer-tech/nobrainer-tech-flow
-          ref: 65ff74e3569a21383c9f6b9e8fa73f1e947b60f9
+          ref: f5e6404b14d61d46cda6f2068e2106bb05dcfd97
           path: canonical
           persist-credentials: false
           sparse-checkout: scripts/verify_native_export.py
