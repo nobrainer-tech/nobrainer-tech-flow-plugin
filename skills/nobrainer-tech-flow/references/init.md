@@ -40,8 +40,8 @@ In chat:
          found: ~/wiki
     3/7  Tasks         [FILES     ] recommended
          Where the task list lives: local files kept out of Git, GitHub issues, or nowhere.
-    6/7  Auto-merge    [ON        ] recommended
-         Merge on its own once the DoD passes on the PR's head, required checks are green, reviews are in and every thread is resolved.
+    6/7  Merging       [ASK       ] this edition
+         Each merge waits for your yes once the DoD passes on the PR's head, required checks are green, reviews are in and every thread is resolved.
    ```
    ```
 
@@ -72,7 +72,7 @@ reports `INIT_PENDING`.
 | Wiki tidy | audit every 48 hours | Reads only; `mechanical` also needs `wiki_write`. |
 | Tasks | files in `.nobrainer/tasks/` | Survive restarts, never reach Git, need no account. |
 | Priorities | off | They write outside the working copy. |
-| Auto-merge | on | A PR merges once its DoD is met on the head commit ([merging](config.md#merging)); answer off to merge only with your word. |
+| Merging | ask | A PR merges once its DoD is met on the head commit, after the user's yes for that pull request ([merging](config.md#merging)). |
 | Pull requests | ask | The user decides per change until they allow more. |
 | Workers | reuse one, one at a time | Cheapest and safest; raise only for file-disjoint work. |
 | Context | 400k window, 600k for a large task, compact at a task boundary above 200k | Set by the launcher before a run (`flow_launch.py`), never mid-run. |

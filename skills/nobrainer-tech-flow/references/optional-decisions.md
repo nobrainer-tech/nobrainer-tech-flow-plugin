@@ -7,7 +7,7 @@ Do not route ordinary coding or exact lookups through a classifier.
 ## Remember the choice
 
 During explicit first setup only, offer core (recommended when unsure), Jev
-remote or Laya local. Reuse an existing explicit preference without asking.
+remote or Laya local. Reuse an existing explicit preference.
 Store it in the `decisions` field of the project's `.nobrainer/flow.json` (schema v2,
 see [config](config.md)); `null` there means the question is still open. A decline is
 an explicit core/off configuration. In unattended setup choose core/off. If writing is unavailable,

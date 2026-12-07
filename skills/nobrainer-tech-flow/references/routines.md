@@ -73,9 +73,8 @@ For each open pull request:
    The verdict is reported on the PR (what is unmet, how to check it); it informs and
    never blocks a person's merge.
 3. Within consents: fix CI or review findings on the PR's own branch, reply on each
-   thread, rebase on a fresh base. Merge only when `flow_merge.py check` prints
-   `MERGE_READY` (the DoD is met on the head; see [merging](config.md#merging)) and
-   auto-merge is not switched off for this project or user.
+   thread, rebase on a fresh base. Never merge in a routine: when `flow_merge.py check` prints
+   `MERGE_READY` (see [merging](config.md#merging)), report the PR as ready for the user's yes.
 4. Hygiene: `flow_worktrees.py prune --gh --apply` removes the clean task worktrees
    whose PRs merged and that no running process uses; dirty, unpushed or busy ones
    are listed in the report. A worktree that a session registered as its writer (see

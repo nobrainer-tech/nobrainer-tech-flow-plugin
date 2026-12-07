@@ -2,9 +2,9 @@
 
 > **The project lives at [nobrainer-tech/nobrainer-tech-flow](https://github.com/nobrainer-tech/nobrainer-tech-flow).** Star it, report issues and read the docs there. This repository is the script-free plugin build that the Claude plugin directory installs.
 
-From task to done. Bring the same eighteen workflow modules into your assistant for research, writing, planning and implementation.
+From task to done. Bring seventeen of Flow's eighteen workflow modules into your assistant for research, writing, planning and implementation.
 
-This repository distributes the native plugin generated from the reviewed [canonical nobrainer-tech-flow release](https://github.com/nobrainer-tech/nobrainer-tech-flow/releases/tag/v2.15.1). The skill bodies and references come from that source; SOURCE.json records its immutable version and commit. Keep code changes in the canonical repository.
+This repository distributes the native plugin generated from the reviewed [canonical nobrainer-tech-flow release](https://github.com/nobrainer-tech/nobrainer-tech-flow/releases/tag/v2.15.2). The skill bodies and references come from that source; SOURCE.json records its immutable version and commit. Keep code changes in the canonical repository.
 
 ## Install
 
@@ -14,7 +14,16 @@ In Claude Code, add this repository as a marketplace and install from it: `/plug
 
 ChatGPT and Codex install from the canonical repository's marketplace or the canonical release ZIP; this copy carries only the Claude manifest. Public directory approval is separate from source publication. See [supported setup paths](docs/CHAT_PLUGINS.md).
 
-This copy holds only Markdown, plain text, JSON, YAML and the brand icon, because the Claude directory accepts scripts and programs only from organizations it has verified. It leaves out every script under `skills/*/scripts/`, the command-line launchers, lifecycle hooks and evaluation archives. Where a skill names a bundled script, the agent does the same check by hand or with a host tool and says so. Git and npm installs from the canonical repository include the scripts: see the [canonical installation guide](https://github.com/nobrainer-tech/nobrainer-tech-flow/blob/v2.15.1/docs/INSTALL.md).
+This copy holds only Markdown, plain text, JSON, YAML and the brand icon, because the Claude directory accepts scripts and programs only from organizations it has verified. It leaves out every script under `skills/*/scripts/`, the command-line launchers, lifecycle hooks and evaluation archives. Where a skill names a bundled script, the agent does the same check by hand or with a host tool and says so. Git and npm installs from the canonical repository include the scripts: see the [canonical installation guide](https://github.com/nobrainer-tech/nobrainer-tech-flow/blob/v2.15.2/docs/INSTALL.md).
+
+## The Claude directory edition
+
+This copy is the edition of NoBrainer.Tech Flow made for the Claude plugin directory. It differs from the full product in two ways, and nothing else:
+
+- **No browser module.** It ships seventeen of the eighteen modules. The browser module is left out. Rendered behaviour is checked with the project's own tests, and the agent says what it could not check.
+- **Every merge waits for your yes.** When a pull request's definition of done is met on its head commit, the agent shows you the PR, its head and the verdict, and merges only after you say yes to that pull request. Unattended runs and routines never merge.
+
+The full product (GitHub, npm, the plugin ZIP and the MCP server) keeps the browser module and its merge setting. `SOURCE.json` records the release this edition comes from and what the export changed.
 
 ## Maintain the distribution
 
@@ -29,7 +38,7 @@ MIT. The AI client's own access and usage costs apply. [Privacy](https://github.
 ## Three reviewer examples
 
 - Planning: “Use nobrainer-tech-flow. Give three observable acceptance checks for a static product page with mobile navigation, readable copy and a contact link.” Expect a bounded checklist; no claim that a page was actually tested.
-- Writing: “Use nobrainer-tech-flow. Rewrite this sentence clearly without adding facts: the plugin provides eighteen modules for research, writing, planning and implementation.” Expect all four purposes and the number preserved.
+- Writing: “Use nobrainer-tech-flow. Rewrite this sentence clearly without adding facts: the plugin provides seventeen modules for research, writing, planning and implementation.” Expect all four purposes and the number preserved.
 - Research: “Use nobrainer-tech-flow. Compare OpenAI and Claude's official native-plugin packaging requirements, cite the current primary sources and list what depends on the client.” Expect supported sources and explicit uncertainty; browser availability depends on the host.
 
 Use public sample inputs in the AI client's own test account. The package requires no NoBrainer service account. These prompts describe checks reviewers can run; they do not establish universal runtime quality.

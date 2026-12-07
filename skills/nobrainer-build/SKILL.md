@@ -134,7 +134,7 @@ artifact merely to make the change look substantial.
    If a pull request is part of the authorized delivery, bind its reported checks
    and review state to the exact current head SHA; evidence from a replaced head is
    stale. Before the merge, report the `nobrainer-review` PR Definition of Done;
-   with the verdict `Ready` on the current head the PR merges without asking.
+   with the verdict `Ready` on the current head the PR merges after the user's yes for that pull request.
 6. Route a consequential or user-requested final gate to `nobrainer-review`.
    Every fix invalidates earlier evidence for the changed path and must be
    rechecked.

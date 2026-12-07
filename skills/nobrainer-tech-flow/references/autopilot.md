@@ -52,8 +52,8 @@ do not introduce another scheduler or duplicate ledger for this loop.
 
 ## Decide what happens next
 
-- **Ready work exists:** continue the loop without asking for routine "continue"
-  permission. Batch independent units only while write ownership is clear.
+- **Ready work exists:** continue the loop with the next ready unit; consequential
+  actions keep their own gates. Batch independent units only while write ownership is clear.
 - **A worker is running:** advance independent work or wait for its bounded
   result. A timeout keeps the unit incomplete.
 - **A result is reported:** audit its artifact, current checks and released

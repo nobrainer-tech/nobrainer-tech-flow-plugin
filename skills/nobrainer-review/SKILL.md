@@ -195,7 +195,7 @@ in the tally. A `NIT` never makes the result `FINDINGS` on its own.
 
 Required human approvals stay with the project's own controls (branch protection,
 code owners). An agent's review never counts as a human approval. Where the project
-requires none, a PR whose DoD is met on its head merges without asking (Gate 9).
+requires none, a PR whose DoD is met on its head merges after the user's yes for that pull request (Gate 9).
 
 ## Fix-and-recheck loop
 
