@@ -23,11 +23,9 @@ the caps above and the project's launch window, pushes only `autopilot/<id>`, ch
 DoD on that head, and after 3 failed rounds marks the item blocked; later runs skip it until
 a person resets it. A task-file item's prompt names the file in the main checkout. A verdict only a
 person can settle (`NEEDS_MANUAL`, `UNTRUSTED`) ends the rounds at once. Pushed work
-gets a PR whatever the verdict (with `pr.open` `allowed` and the `open_pr` consent); only
-the unattended merge waits for the DoD to be met on the head ([merging](config.md#merging)),
-unless auto-merge is off for the project or the user. `--checks-wait-minutes` controls how long a run waits for CI.
-The next run checks pending CI and queued merges again. Before asking GitHub to merge,
-the runner checks the current DoD against the same commit once CI passes. A task-file item's PR
+gets a PR whatever the verdict (with `pr.open` `allowed` and the `open_pr` consent).
+An unattended run never merges: the PR waits for the user's yes ([merging](config.md#merging)). `--checks-wait-minutes` controls how long a run waits for CI.
+The next run checks pending CI again and, once CI passes, the current DoD on the same commit. A task-file item's PR
 names the file and closes no issue. A PR GitHub failed to open is tried again on the next run, and
 a runner error releases the item's claim so a later run can take it. After an interruption,
 the next run releases the claim once the runner and the agent's recorded process group
@@ -48,7 +46,7 @@ DONE: each item's DoD passes on its PR's head commit (flow_dod.py)
 SELF-CHECK: <the project's test and lint commands>
 MAY TOUCH: <repository, branches matching <prefix>/*, the tracker>
 CAPS: max_turns <n per item>, budget <amount per run>, 3 failed rounds per item
-MERGE: when the DoD is met on the head (default) | off for <repo> or <base>
+MERGE: never in the run; each PR waits for the user's yes
 HUMAN DECISIONS: money, secrets, publishing, messages to people, legal, production
 REPORTS GO TO: <issue comments | task files>, one notification per gate
 ```
@@ -86,13 +84,12 @@ lives in this text is a wish.
    move on.
 7. **DoD.** `flow_dod.py check` on the PR head. The verdict informs: an unmet DoD is
    reported on the item, with what is unmet and the command that checks it, and never
-   stops a person from committing, pushing, opening a PR or merging. Only the
-   unattended merge in step 8 waits for `PASS`.
-8. **Merge when the DoD is met.** Unless auto-merge is off for this project or user,
-   merge once `flow_merge.py check` prints `MERGE_READY`: DoD `PASS` on the head, green
-   required checks, reviews in and zero unresolved threads. Nobody is asked. This is a
-   merge with no person present, so a DoD `PASS` is required; when the DoD is unmet,
-   report it once and take the next item. When auto-merge is off, leave the PR
+   stops a person from committing, pushing, opening a PR or merging. Step 8
+   hands a PR over only on `PASS`.
+8. **Hand over when the DoD is met.** Once `flow_merge.py check` prints `MERGE_READY`
+   (DoD `PASS` on the head, green required checks, reviews in and zero unresolved
+   threads), do not merge: no person is present to say yes. When the DoD is unmet,
+   report it once and take the next item. When it is met, leave the PR
    ready, label the item `ready-to-merge` (task file: `STATUS: IN_REVIEW`) so the queue
    skips it, remove `in-progress`, and say so on the item. An agent's approval never
    counts as a human review.

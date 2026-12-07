@@ -23,7 +23,7 @@ trigger applies.
 | durable cross-session contract and acceptance ledger | `nobrainer-spec-driven-development` |
 | visible reusable sessions, isolation, handoff and receive-audit | `nobrainer-sessions` |
 | durable knowledge retrieval, capture or maintenance | `nobrainer-wiki` |
-| rendered UI, approved browser-session attach, test or trace evidence | `nobrainer-browser` |
+| rendered UI, test or trace evidence | the project's own tests (this edition has no browser module) |
 | closeout review, adversarial bug hunt or release gate | `nobrainer-review` |
 | a pull request's DoD (Definition of Done): "give me the DoD", "is this PR ready", gates and readiness report | `nobrainer-review` |
 | implicit or hidden state machines: flags, status strings, counters or locks that together mean one state | `nobrainer-review` |

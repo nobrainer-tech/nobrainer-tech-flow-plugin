@@ -90,7 +90,7 @@ placeholders with verified paths/commands and remove duplicate lines:
   nothing. Wiki promotion remains separately sourced, classified and governed.
 - A failed review routes back through implementation and fresh verification;
   never reuse invalidated proof.
-- A PR merges without asking once its DoD is met on its head commit (Flow `flow_merge.py`).
+- A PR merges once its DoD is met on its head commit, after the user's yes for that pull request.
   Deploy, publish, spend, delete, contact people, credentials and production mutation
   remain explicit owner gates unless exact authority is already recorded.
 - Persist only authorized durable sourced learning; never secrets or live task state.
@@ -114,7 +114,7 @@ global wiki with `--wiki-root PATH` when applicable; otherwise leave
 discovery in project setup. Codex and Claude imports may share one rule
 owner. Never infer client loading from the file write.
 
-Install the complete curated eighteen-skill set unless the owner deliberately
+Install the complete curated seventeen-skill set unless the owner deliberately
 requests an exact subset. Restart the client, read back loaded skills and run the
 clean-session acceptance in `docs/COMPATIBILITY.md` when available. Files on
 disk and an installer exit code prove installation only, not routing.
@@ -139,7 +139,7 @@ record core/off and continue. Configuring a provider keeps mode off until the
 data and cost scope is authorized. Without process tools use the existing
 project instruction/tracker as the preference store.
 
-Use `nobrainer-team` to compare the eighteen curated skills, project-native tools
+Use `nobrainer-team` to compare the seventeen curated skills, project-native tools
 and active runtime. For a missing specialist, Team writes a task-local brief for
 a native worker; it never searches for, installs or runs third-party skills.
 

@@ -79,8 +79,8 @@ Use reputable secondary sources to compare interpretation, not to replace an
 available primary contract.
 
 Use the most direct read-only path. Prefer a structured API, repository file or
-official CLI before rendered browsing. Route to `nobrainer-browser` only when
-page rendering, interaction, DOM/network state or a browser trace is material.
+official CLI before rendered browsing. When page rendering, interaction or
+DOM/network state is material, say that this edition cannot check it.
 
 For technical claims, use maintained official documentation or source. For
 time-sensitive claims, record both publication date and event/effective date.

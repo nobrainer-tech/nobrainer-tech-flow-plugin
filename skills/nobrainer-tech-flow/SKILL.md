@@ -128,7 +128,8 @@ execution, and a routing-table line or remembered summary is insufficient. Load 
 - `nobrainer-research` for decision-relevant external uncertainty;
 - `nobrainer-writing` for material user-facing prose;
 - `nobrainer-security` for trust boundaries;
-- `nobrainer-browser` for rendered behavior or trace evidence;
+- rendered behavior: this edition has no browser module, so check it with the project's own
+  tests and report what stays unchecked;
 - `nobrainer-rca` after repeated or causally unclear failure;
 - `nobrainer-review` when independent closeout adds material confidence, or when someone asks for a PR's DoD or whether it is ready;
 - `nobrainer-team` for capability gaps; native subagents for bounded independent work;
@@ -143,7 +144,7 @@ for a changed frozen input, scope-changing discovery, unrecoverable blocker or
 real approval gate. Approved plans use the [approved-plan loop](references/autopilot.md).
 
 Autonomy does not expand authority. A PR whose DoD is met on its head merges
-without asking ([merging](references/config.md#merging)). Deploy, publish, spend,
+after the user's yes for that pull request ([merging](references/config.md#merging)). Deploy, publish, spend,
 delete, contact people, change credentials, migrate data, mutate production or
 weaken safety controls remain explicit gates unless the user already authorized
 that exact action. Changes to CI configuration, credentials, authentication,
