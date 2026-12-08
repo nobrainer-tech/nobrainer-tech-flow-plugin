@@ -153,7 +153,7 @@ PR readiness itself is not a `BRIEF` artifact. Its gates and report belong to th
 For `BUG`, start with `Description`, then keep the diagnostic fields separate and
 in this order: `ENV:`, `Steps to reproduce`, `Current behavior` and
 `Expected behavior`; follow them with the applicable surface-proof sections:
-`API request (cURL)`, `API response`, `Database query (read-only)`,
+`API request (HTTP)`, `API response`, `Database query (read-only)`,
 `Database result`, `Evidence` for a UI screenshot or MP4 recording and, only when
 the page-load/request chain matters, `HAR`; finish with `Definition of Done (DoD)`.
 Use `UNKNOWN` when a value is not known; never silently omit a required field or
@@ -166,7 +166,7 @@ default. Add another field only when it changes triage or implementation.
 Surface proof has a copyable artifact shape:
 
 - **API:** put the complete redacted request in its own fenced code block as a
-  `curl` command, including method, URL, all captured headers and body. Put the
+  raw HTTP request, including method, URL, all captured headers and body. Put the
   observed response in a separate fenced `http` block with status, all captured
   headers and body. Redact sensitive values without changing the request's
   material shape.

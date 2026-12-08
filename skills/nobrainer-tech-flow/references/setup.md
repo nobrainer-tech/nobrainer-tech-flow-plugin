@@ -103,21 +103,15 @@ compare them byte-for-byte after the change.
 
 ## 3. Install one canonical source
 
-Prefer the active client's native plugin or Agent Skills mechanism. For a local
-checkout, dry-run `scripts/install_skills.py`, inspect every target, then apply.
-Existing foreign targets are conflicts, never overwrite candidates.
+In this edition the client's plugin manager installs and upgrades Flow. The agent runs
+no installer, fetches no release and changes no installed file. For an install or
+upgrade request, compare the installed and latest versions ([release check](daily-update.md))
+and ask the user to install or update the plugin in the client's plugin manager.
 
-Install the short global routing instruction through
-`scripts/install_personalization.py --client CLIENT`: preview first and
-apply only to the client's verified instruction path. Record a resolved
-global wiki with `--wiki-root PATH` when applicable; otherwise leave
-discovery in project setup. Codex and Claude imports may share one rule
-owner. Never infer client loading from the file write.
-
-Install the complete curated seventeen-skill set unless the owner deliberately
-requests an exact subset. Restart the client, read back loaded skills and run the
-clean-session acceptance in `docs/COMPATIBILITY.md` when available. Files on
-disk and an installer exit code prove installation only, not routing.
+The plugin ships the complete curated seventeen-skill set. Once the user has installed
+or updated it and restarted the client, read back the loaded skills and run the
+clean-session acceptance when available. Files on disk prove installation only,
+not routing.
 
 Do not retain an old private wrapper for a canonical public trigger. Before
 removing one, verify semantic coverage, clean source history, the new runtime

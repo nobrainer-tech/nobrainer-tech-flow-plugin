@@ -35,8 +35,8 @@ Tool-specific steps (hooks, commands, settings) live in the adapters (`adapters/
 
 For resumable, long or delegated work with `nobrainer-sessions` installed, run Sessions [startup and health](../nobrainer-sessions/references/session-restart.md#automatic-start-and-observation).
 Restart or archive needs separate consent from the user and verified takeover.
-At first use per local calendar day, run the [daily update](references/daily-update.md)
-check and tell the user when an update exists; upgrade only within standing authorization.
+Updates come only through the client's plugin manager ([release check](references/daily-update.md));
+this edition never downloads or installs a new version itself.
 
 ## Work to done
 

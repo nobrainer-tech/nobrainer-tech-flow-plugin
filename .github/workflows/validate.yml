@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: nobrainer-tech/nobrainer-tech-flow
-          ref: a0fa1190b15188585bf7b9b5aa4badd9c0f34973
+          ref: f6e33ce6131dc151481322d7805fbb3ba779cc4b
           path: canonical
           persist-credentials: false
           sparse-checkout: |

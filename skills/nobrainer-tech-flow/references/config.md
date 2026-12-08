@@ -65,8 +65,7 @@ when a work packet cannot be split to fit the ordinary window.
 
 ```sh
 python3 <flow-skill-dir>/scripts/flow_launch.py window --task-size large            # per tool
-eval "$(python3 <flow-skill-dir>/scripts/flow_launch.py window --tool claude-code --apply)"
-python3 <flow-skill-dir>/scripts/flow_launch.py run --task-size large -- codex exec "..."
+python3 <flow-skill-dir>/scripts/flow_launch.py window --tool claude-code  # prints the setting
 ```
 
 A tool with no verified setting reports `UNKNOWN`; there, compact at a task boundary.

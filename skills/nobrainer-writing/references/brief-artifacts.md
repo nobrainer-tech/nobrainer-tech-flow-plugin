@@ -94,9 +94,9 @@ Steps to reproduce:
 Current behavior: <what happens now>
 Expected behavior: <what should happen>
 
-API request (cURL), when applicable:
-```bash
-# Complete redacted curl command: method, URL, headers and body.
+API request (HTTP), when applicable:
+```http
+# Complete redacted raw request: method, URL, headers and body.
 ```
 
 API response, when applicable:
@@ -130,7 +130,7 @@ know a value; do not replace a missing value with a guess.
 
 Proof must match the affected surface:
 
-- **API:** include a complete redacted `curl` request in one fenced code block
+- **API:** include the complete redacted raw HTTP request in one fenced code block
   and the response in a separate fenced `http` block. Keep method, URL, all
   captured headers, body, status and response body; redact sensitive values
   without changing the request's material shape.
