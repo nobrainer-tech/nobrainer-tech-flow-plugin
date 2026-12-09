@@ -1,9 +1,9 @@
 {
   "canonical_repository": "https://github.com/nobrainer-tech/nobrainer-tech-flow",
-  "tag": "v2.15.4",
-  "commit": "45f96575876a08cd6aa372e4836be5a31c4139df",
+  "tag": "v2.15.5",
+  "commit": "e1d7e63eeca03777fb657d3de4135cb54e0be3d5",
   "distribution_repository": "https://github.com/nobrainer-tech/nobrainer-tech-flow-plugin",
   "edition": "Claude directory edition: the browser module is left out, every merge waits for the user's yes and the plugin manager owns every update",
   "skill_bodies": "canonical release with scripts, maintainer-only files and the browser module omitted; merge, update and download-and-run wording rewritten by scripts/directory_edition.py",
-  "plugin_zip_sha256": "21b9ac699c289082b303da5fd85e3cadd0150f074da5a45f6c8668fe954986be"
+  "plugin_zip_sha256": "2a3ee3718046cf523277d6ce39dc14025f93c3496fe1b972921c1ba7ad1b3865"
 }
