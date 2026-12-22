@@ -25,7 +25,13 @@ a person resets it. A task-file item's prompt names the file in the main checkou
 person can settle (`NEEDS_MANUAL`, `UNTRUSTED`) ends the rounds at once. Pushed work
 gets a PR whatever the verdict (with `pr.open` `allowed` and the `open_pr` consent).
 An unattended run never merges: the PR waits for the user's yes ([merging](config.md#merging)). `--checks-wait-minutes` controls how long a run waits for CI.
-The next run checks pending CI again and, once CI passes, the current DoD on the same commit. A task-file item's PR
+The next run checks pending CI again and, once CI passes, the current DoD on the same commit. A check GitHub has
+not started yet counts as pending, never as failed, and red checks are read again on the next
+run. When the runner merges, it first takes in what other merges put on the base: a clean
+update is pushed and its checks start again; a conflict goes back to the agent for one round
+that keeps both sides. Issues the runner's own account opened while the agent worked are held for
+a person (label `needs-decision`, which the queue skips; removing it queues the issue), so
+the queue holds only what a person put there. A task-file item's PR
 names the file and closes no issue. A PR GitHub failed to open is tried again on the next run, and
 a runner error releases the item's claim so a later run can take it. After an interruption,
 the next run releases the claim once the runner and the agent's recorded process group
